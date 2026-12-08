@@ -1,0 +1,14 @@
+[Unit]
+Description=frost-eyes MCP
+After=network.target
+
+[Service]
+# Point these at your install directory and env file
+EnvironmentFile=/path/to/frost-eyes/.env
+WorkingDirectory=/path/to/frost-eyes
+ExecStart=/usr/bin/env python3 /path/to/frost-eyes/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
